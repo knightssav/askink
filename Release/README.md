@@ -8,7 +8,7 @@
 
 ## What worked
 
-The comparison uses public reference labels to simulate 32 questions on each of four fields across three closed scrolls. Skips use a slot. Both AskInk schedules received 123 answers in 128 slots. They queried different locations. At Villa level 2 the original schedule kept **5 positions**. The aligned schedule kept **all 123**. This is a test of data transport. Any sampler restricted to that grid can preserve its answers.
+The comparison uses public reference labels to simulate 32 questions on each of four fields across three closed scrolls. Skips use a slot. In a replay on four public fields, a level-2-aligned 32-question queue kept all 123 of its answered positions (128 slots, 5 skips) through Villa conversion, versus 5 of 123 answered for the unaligned queue; the queues ask different locations (72 vs 64 ink answers), and any grid-aligned sampler retains its answers by construction. This is a test of data transport. The aligned planner was designed after seeing the original loss (followup/PLAN.md).
 
 We ran the proposed CSV importer and the unmodified Villa TIFF-to-OME-Zarr converter at [521da2e](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37). Every voxel of 16 label pyramids matched the expected output at six levels. A geometry-only test using empty image arrays and those real label coordinates found 5 versus 113 candidate patches at level 2 with zero minimum coverage, and 0 versus 29 at 0.05. Overlapping candidates do not measure training improvement.
 

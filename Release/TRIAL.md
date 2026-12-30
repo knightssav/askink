@@ -4,6 +4,8 @@
 
 Give one person **A.html** and a different person **B.html** from the Pilot folder. Each file opens locally. Send each tester only their own file. Keep the answer key, code, AI results, demos and other form away from both people until the exercise ends. Ask them to use a current desktop browser. The files send nothing automatically.
 
+**Shipped-pair warning.** The Pilot pair included in this repository is a worked example whose key is public in this repository — Coordinator.html, coordinator.json and private.npz are published alongside the two forms — so it must not be used for a blinded trial. For a real trial, generate a fresh pair with `pilot.py make` into a private location; never publish its coordinator or private files; shuffle presentation order per form with the permutation kept coordinator-side; and drop the shared `trial_id` from the forms.
+
 The forms show the same registered infrared photograph with different ordered questions. Neither contains detector pixels, a policy name or the answer key. A reviewer judges the exact center of each crosshair as ink, clear papyrus or uncertain. Starting the exercise begins a three-minute local timer. Export JSON after 32 attempts or when time runs out. Record any interruptions. Use original filenames and anonymized participant codes. Ask what was hardest and whether they could use the tool in their normal work. Get permission before quoting feedback or sharing responses.
 
 Open **Coordinator.html** locally after both returns. Select review-A.json and review-B.json. The summary shows direct point counts and timing. For surrounding map metrics, from the release folder run the following with the Pilot folder next to Release.

@@ -35,7 +35,7 @@ Read the importer and its tests. Compare outputs with Release/integration/native
 
 **After** — The proposed importer reads x,y,ink. It rejects duplicates, invalid labels, out-of-range positions and an existing output directory. It keeps unobserved locations unsupervised. The existing image converter remains unchanged.
 
-**Proof** — Attach the real input CSV and the corresponding two PASS rows for turn 60 in integration/native-results.txt. Include your own run output. The test verified every stored pixel across all six levels and 65 planes. The importer preserves input coordinates. Grid alignment belongs to the external planner. A CSV containing off-grid points still loses them at lower resolution, as expected.
+**Proof** — Attach the real input CSV and the corresponding two PASS rows for turn 60 in integration/native-results.txt. Include your own run output. The importer's own tests in this patch verify the stored pixels at levels 0–1. The six-level, 65-plane verification is a separate result, produced by the native_check.py harness in the recorded environment and recorded in integration/native-results.txt. The importer preserves input coordinates. Grid alignment belongs to the external planner. A CSV containing off-grid points still loses them at lower resolution, as expected.
 
 **Why this is useful** — Add your own description of what you tried to do, where it was awkward and why you would use the importer. The contribution must reflect actual human use.
 
