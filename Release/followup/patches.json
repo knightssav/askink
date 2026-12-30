@@ -1,0 +1,109 @@
+{
+  "repository": "hera-user/scroll-ink-brush",
+  "commit": "df8aebc8b80c54880f4b74a60b47bd626011088b",
+  "file": "Compare/Compare.html",
+  "sha256": "dd1dd6fa6a28ead87a5c0f89790dd562ebee6235c78cfe48db215ca8b3b4dcf8",
+  "catalog_sha256": "f9be8aacb66d625f64571b958922f53b6e812081bee76e739d637219f6b05e10",
+  "cases": [
+    {
+      "name": "PHerc. 814 \u00b7 46527",
+      "segment": "20260226000000-46527_2um_try2",
+      "microns": 2.399,
+      "map": "PHerc0814/segments/20260226000000-46527_2um_try2/ink-detection/PHerc0814-20260226000000-2.399um-0.22m-78keV-volume-20260309142202-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+      "labels": "PHerc0814/segments/20260226000000-46527_2um_try2/ink-labels/2.399um-volume-20260309142202/20260918",
+      "id": "G-5120-4096",
+      "source_role": "lower median initial disagreements",
+      "origin_yx": [
+        5120,
+        4096
+      ],
+      "shape": [
+        1024,
+        1024
+      ],
+      "packet_sha256": "6e28cec2fc38cfe02085af67bd65c57387ec722b7c93a8b4987fbb38da64d82c",
+      "archive": "cases/G-5120-4096.npz",
+      "archive_sha256": "ed787d83e0248e9903bc096e70a9fd77ea497ae74da65103f424f662c15438f6"
+    },
+    {
+      "name": "PHerc. 1667 \u00b7 w029",
+      "segment": "20251212185248-w029_20251212185248662_flatboi",
+      "microns": 2.399,
+      "map": "PHerc1667/segments/20251212185248-w029_20251212185248662_flatboi/ink-detection/PHerc1667-20251212185248-2.399um-0.22m-78keV-volume-20251217075048-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+      "labels": "PHerc1667/segments/20251212185248-w029_20251212185248662_flatboi/ink-labels/2.399um-volume-20251217075048/20260918",
+      "id": "H-18432-20480",
+      "source_role": "lower median initial disagreements",
+      "origin_yx": [
+        18432,
+        20480
+      ],
+      "shape": [
+        1024,
+        1024
+      ],
+      "packet_sha256": "f8b5e1eb9bae6c40c280fc51a3494bafd7d81dfd635cdfa80a6f4174236e7c46",
+      "archive": "cases/H-18432-20480.npz",
+      "archive_sha256": "11336f6ed02938e8be93677afec8ab6d56b800fee4afbcd01668c751ae0812a1"
+    },
+    {
+      "name": "PHerc. 139 \u00b7 w045",
+      "segment": "20260126000000-w045_2026012619",
+      "microns": 2.399,
+      "map": "PHerc0139/segments/20260126000000-w045_2026012619/ink-detection/PHerc0139-20260126000000-2.399um-0.22m-78keV-volume-20260102150214-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+      "labels": "PHerc0139/segments/20260126000000-w045_2026012619/ink-labels/2.399um-volume-20260102150214/20260918",
+      "id": "J-16384-10240",
+      "source_role": "lower median initial disagreements",
+      "origin_yx": [
+        16384,
+        10240
+      ],
+      "shape": [
+        1024,
+        1024
+      ],
+      "packet_sha256": "6f451b72f7d1d1b68796a0dbee069e3f10110db0fe5340878aa78f5617430b5e",
+      "archive": "cases/J-16384-10240.npz",
+      "archive_sha256": "8b018383f8fcd1174e238994ff50c00af1f27120fc798445e1c9a7b98a671837"
+    },
+    {
+      "name": "PHerc. 841 \u00b7 auto 14732",
+      "segment": "20260220214732-auto_grown_20260220144552896",
+      "microns": 2.403,
+      "map": "PHerc0841/segments/20260220214732-auto_grown_20260220144552896/ink-detection/PHerc0841-20260220214732-2.403um-0.22m-77keV-volume-20260319124803-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+      "labels": "PHerc0841/segments/20260220214732-auto_grown_20260220144552896/ink-labels/2.403um-volume-20260319124803/20260918",
+      "id": "K-3072-10240",
+      "source_role": "lower median initial disagreements",
+      "origin_yx": [
+        3072,
+        10240
+      ],
+      "shape": [
+        1024,
+        1024
+      ],
+      "packet_sha256": "0a46364d3fba3efba7feac355140b4405d6daa5331990c8fa7944ee547c8b407",
+      "archive": "cases/K-3072-10240.npz",
+      "archive_sha256": "6ffb959c026234bd8f9931703083a349cb7467ea931ecf642d11485ea770639c"
+    },
+    {
+      "name": "PHerc. 1667 \u00b7 w029",
+      "segment": "20251212185248-w029_20251212185248662_flatboi",
+      "microns": 2.399,
+      "map": "PHerc1667/segments/20251212185248-w029_20251212185248662_flatboi/ink-detection/PHerc1667-20251212185248-2.399um-0.22m-78keV-volume-20251217075048-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+      "labels": "PHerc1667/segments/20251212185248-w029_20251212185248662_flatboi/ink-labels/2.399um-volume-20251217075048/20260918",
+      "id": "H-19456-18432",
+      "source_role": "stress test",
+      "origin_yx": [
+        19456,
+        18432
+      ],
+      "shape": [
+        1024,
+        1024
+      ],
+      "packet_sha256": "d4917129ccdc4d37131f8d07e02a51f67a5ad3990e82f28a0d670f59bf2ef3ce",
+      "archive": "cases/H-19456-18432.npz",
+      "archive_sha256": "e970c0311d13fdf05c874d19cda80dd9b3b9e5bca89a2370fd9b1e8b7eb06054"
+    }
+  ]
+}

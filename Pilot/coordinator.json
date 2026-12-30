@@ -1,0 +1,9 @@
+{
+  "trial_id": "10b91573061b21fac2bf5509dd1108e5",
+  "policies": [
+    "uncertain",
+    "reach"
+  ],
+  "mode": "reach",
+  "reference_only": true
+}

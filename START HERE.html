@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AskInk · December field kit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173730;background:#f7f5ee;font:16px/1.55 system-ui,Arial,sans-serif}main{width:min(1090px,94%);margin:auto;padding:22px 7px 42px}
+header,nav,.buttons,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{border-bottom:1px solid #c2cfc6;padding-bottom:16px}header b{font-size:26px;letter-spacing:-1.2px}header b:before{display:inline-block;width:10px;height:20px;content:"";margin-right:8px;background:#087469;vertical-align:-1px}nav{font-size:14px;font-weight:600}
+a{color:#00685b;text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c36311;outline-offset:4px}
+.hero{display:grid;grid-template-columns:1fr 1.33fr;align-items:center;gap:30px;margin:40px 0 30px}.hero img{width:100%;display:block;border-radius:9px}.k{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.3px;color:#126456;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,4vw,48px);letter-spacing:-1.9px;line-height:1.05;margin:11px 0 17px}h2{font-size:26px;letter-spacing:-.6px;margin:7px 0}h3{font-size:19px;margin:5px 0 7px}p{margin-bottom:12px}figure{margin:0}figcaption,small,footer{display:block;font-size:13px;color:#465f57;margin-top:9px}strong{color:#153d35}.buttons{justify-content:flex-start;gap:8px;margin-top:20px}.btn,button{display:inline-block;line-height:1.4;border-radius:6px;background:#07685b;border:1px solid #07685b;color:#fff;text-decoration:none;font:600 15px system-ui;padding:10px 14px;cursor:pointer}.alt{color:#07584b;background:none;border-color:#a1bab0}
+section{border-top:1px solid #bfcfc6;margin-top:25px;padding-top:23px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}article{border:1px solid #c7d5ca;background:#fffdf8;border-radius:10px;padding:20px}article p:last-child{margin-bottom:0}.warn{background:#f2e8d4;color:#5e411c;padding:14px 18px;border-radius:6px}.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}li{margin-bottom:9px}summary{cursor:pointer;font-weight:650}details{padding:15px 0}textarea{margin-top:9px;resize:vertical;width:100%;height:280px;padding:18px;background:#fffefa;border:1px solid #9bb1a9;border-radius:8px;font:15px/1.6 system-ui;color:#132f2d}footer{border-top:1px solid #bfcfc6;padding-top:18px;margin-top:22px}#copyStatus{font-size:14px}
+@media(max-width:800px){.hero,.cols{grid-template-columns:1fr;gap:18px}.hero{margin-top:24px}nav{gap:11px}}
+</style></head>
+<body><main>
+<header><b>AskInk</b><nav><a href="#test">Testers</a><a href="#submit">Prize entry</a><a href="#villa">Villa</a><a href="Release/README.md">Code guide</a></nav></header>
+<div class="hero">
+<div><span class="k">Vesuvius · December 2026</span>
+<h1>Keep the answers you ask for.</h1>
+<p>On four scroll fields, only 5 of 123 checked positions survived two reductions in resolution. Planning on the target grid kept all 123 in a second replay.</p>
+<div class="buttons"><a class="btn" href="Release/AskInk.pdf">Read the brief</a><a class="btn alt" href="Release/AskInk.html">Try the demo</a></div></div>
+<figure><a href="Release/figures/retention.png"><img src="Release/figures/retention.png" alt="P.Herc. 841. Original locations fell off the level 2 grid. All aligned locations survived."></a>
+<figcaption>Different locations, same budget. The answers came from published labels. No human trial or training benefit is claimed.</figcaption></figure>
+</div>
+<section id="test"><span class="k">01 &nbsp; / &nbsp; Three-minute pilot</span><h2>Give each tester just one file</h2>
+<p class="warn">Keep this ZIP and the scoring key with the coordinator. Each reviewer needs only one HTML file from the Pilot folder. Use different people for A and B.</p>
+<div class="cols">
+<article><h3>For reviewers</h3><p>Send each file as an attachment. Open in a desktop browser, start the clock and mark <b>I</b> for ink, <b>C</b> for clear or <b>S</b> to skip. Return the exported JSON. No installation or login.</p>
+<div class="buttons"><a class="btn" href="Pilot/A.html">Open form A</a><a class="btn alt" href="Pilot/B.html">Open form B</a></div></article>
+<article><h3>For the coordinator</h3><p>Collect review-A.json and review-B.json. Open the local scorer and choose both files. Save the summary. One practice field can reveal problems with the interface or evidence.</p>
+<div class="buttons"><a class="btn" href="Pilot/Coordinator.html">Score returns</a><a class="btn alt" href="Release/TRIAL.md">Trial guide</a></div></article>
+</div></section>
+<section id="submit"><span class="k">02 &nbsp; / &nbsp; Best Submission of the Month</span><h2>Prepare the December entry</h2>
+<p><strong>Deadline</strong> &nbsp; December 31, 2026 at 11:59 p.m. Pacific. No release, PR or prize entry has been sent.</p>
+<ol><li>Review the <a href="Entrant/Decision.md">judging assessment</a> and <a href="Release/CREDITS.md">credits</a>. Confirm contributor names, team lead and licensing.</li>
+<li>Share the contents of <b>Release</b> with judges via an accessible project URL. Check access from a signed-out browser. The optional <b>Data</b> folder supports offline reproduction. Keep <b>Entrant</b> and <b>Pilot</b> private.</li>
+<li>Use the text below in the contribution field. Add the real URL, your contact and team information, review the form and terms personally, and save the receipt.</li></ol>
+<details><summary>View and copy the proposed contribution</summary><textarea id="copy" aria-label="Prize contribution" readonly>AskInk — keep the ink decisions you ask for
+
+A reviewer can mark exactly the right pixel and still have it disappear during multiscale label conversion. On P.Herc. 841, none of our first 32 proposed positions survived at level 2. AskInk now asks the question at a position the intended resolution will retain. The reviewer sees that exact location. We never relocate the answer afterward or paint a larger label to force it through.
+
+We used public July 2026 ink masks with frozen Ink Depth scores on P.Herc. 841 and 9B, plus intact Reader V3 fields on P.Herc. 1447 turns 58 and 60. We kept P.Herc. 500P2 separate for development. P.Herc. 343P supplied a registered photograph for the reviewer exercise. Additional checks cover public 2.4 µm tiles and three inkbench validation panels.
+
+Each closed-scroll field received a fixed queue of 32 questions. Published reference answers simulated ink, clear or skip. Both original and aligned schedules obtained 123 answers in 128 slots, at different coordinates. We imported the sparse CSVs, ran Villa’s existing OME-Zarr converter and checked all six levels of all 16 outputs. The original schedule retained 5 of 123 decisions at level 2. The aligned schedule retained all 123. With a blank image volume for dimensions, Villa’s patch finder at level 2 found 29 candidate patches instead of zero at a minimum coverage setting of 0.05. This checks discovery only.
+
+A separate, reversible update uses each answer to rerank nearby pixels. On unqueried pixels the four-field mean average precision rose from 0.6741 to 0.7275 with aligned AskInk. Aligned uncertainty scored 0.7338. At the same 5% background allowance, aligned AskInk found 30,922 more reference-positive pixels than aligned uncertainty. For full-resolution work the original AskInk queue reached 0.7471 versus 0.7352 for uncertainty. These are replay results on correlated public labels, some model-assisted.
+
+The release includes an offline reviewer, two selection methods, a reversible TIFF handoff, a small optional CSV importer patch and reproducible comparisons. Only directly reviewed positions go into the manual label masks. AI tests missed real reference ink, so we recommend independent evidence and skipping doubtful calls. Human time savings, gains after retraining and new readings remain unproven. OpenAI Codex assisted with development and analysis.
+</textarea><div class="buttons"><button id="copyButton">Copy text</button><a href="Entrant/Contribution.txt">Plain text</a><span role="status" id="copyStatus"></span></div></details>
+<div class="links"><a href="https://scrollprize.org/prizes#progress-prizes">Official rules ↗</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSf79zOCx905RYLP0LnlKZpOrlQfCu1oI7hApFwiQAPDJSwiew/viewform">Official submission form ↗</a></div>
+</section>
+<section id="villa"><span class="k">03 &nbsp; / &nbsp; Independent review</span><h2>Check the results and the Villa patch</h2>
+<div class="cols"><article><h3>Reproduce the study</h3><p>Use the bundled Data files and Python instructions. The comparison covers all four fields. The new grid preserves more labels, while the original schedule leads on mean AP.</p>
+<div class="links"><a href="Release/REPRODUCE.md">Run guide</a><a href="Release/followup/retention.csv">Results CSV</a><a href="Release/integration/native-results.txt">Native checks</a></div></article>
+<article><h3>Review the proposed importer</h3><p>The optional patch imports generic CSV points into new TIFFs. Villa asks for personal testing, code review and human-written motivation before a PR. The prize entry can proceed independently.</p>
+<div class="links"><a href="Entrant/Villa-PR.md">PR packet</a><a href="Release/integration/points_to_labels.patch">Patch</a><a href="Release/VILLA.md">Integration</a></div></article></div>
+<p>Other examples &nbsp; <a href="Release/Turn-58.html">P.Herc. 1447 turn 58</a> &nbsp; · &nbsp; <a href="Release/Turn-60.html">Turn 60</a> &nbsp; · &nbsp; <a href="Release/METHOD.md">Methods and limits</a></p>
+</section>
+<footer>AskInk · Private handoff · Extract the full ZIP before opening. Text guides with the .md extension open in any text editor. The demos and scoring run on this computer. External links require internet access. Original code is MIT. Scan derivatives retain <a href="Release/CREDITS.md">separate terms</a>. OpenAI Codex assisted with this work.</footer>
+<script>
+document.getElementById('copyButton').onclick=async()=>{
+ const t=document.getElementById('copy'),s=document.getElementById('copyStatus');t.focus();t.select();
+ try{await navigator.clipboard.writeText(t.value);s.textContent='Copied.'}catch{ s.textContent='Text selected. Press Ctrl+C or Command+C.'}
+}
+</script></main></body></html>

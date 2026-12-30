@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AskInk · Review</title>
+<style>
+:root{color-scheme:dark;--bg:#111817;--panel:#192220;--edge:#34403c;--soft:#27332f;--ink:#f1f1e9;--muted:#aab9b2;--accent:#ffc065;--up:#60d8cf;--down:#ff987f;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,sans-serif}
+button{font:inherit;cursor:pointer;background:var(--soft);color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border:1px solid transparent;border-radius:7px;padding:7px 11px;line-height:1.35;min-height:34px;font-weight:550;transition:background-color .12s}
+button:hover{background:#35443f}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+#shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;min-height:665px;max-width:1680px;margin:auto;padding:0 clamp(16px,2.3vw,40px)}
+header,footer,.row,.brand,.actions,.tool,.nav,.question,.credits{display:flex;align-items:center;gap:10px}
+header,footer,.row,.question{justify-content:space-between}
+header{padding:15px 0;gap:18px}
+.brand{gap:9px;color:#faf3df;white-space:nowrap;font-size:25px;font-weight:680;letter-spacing:-1.1px}
+.brand svg{width:34px;height:34px}
+.source{border-left:1px solid var(--edge);padding-left:18px;flex:1;min-width:0}
+.eyebrow{font:11px/1.35 var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+h1{font-weight:540;font-size:15px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--ink)}
+.actions{gap:8px}
+.gold{background:var(--accent);color:#2c2111}
+.gold:hover{background:#ffd491}
+.outline{border-color:var(--edge);background:transparent}
+#demo[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(323px,min(36vw,47vh),440px);min-height:0;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:13px;min-height:0;min-width:0;overflow:hidden}
+.overview{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tool{padding:12px 14px;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.group{background:#0f1615;border-radius:8px;padding:3px;display:inline-flex;gap:2px;align-items:center}
+.group button{background:none;color:#bdc8c2;font-size:13px;padding:5px 12px;min-height:29px;border-radius:6px}
+.group button[aria-pressed="true"]{background:#3b4943;color:#fff}
+.group button:hover{color:#fff}
+#heat{font-size:13px;padding:5px 9px;border:1px solid var(--edge);background:transparent}
+#heat[aria-pressed="true"]{background:var(--soft)}
+.check{border:1px solid var(--muted);border-radius:4px;height:14px;width:14px;display:grid;place-items:center}
+#heat[aria-pressed="true"] .check{color:#14231f;background:var(--up);border-color:var(--up)}
+#heat[aria-pressed="true"] .check:before{content:"✓";font:bold 12px/12px sans-serif}
+.stage{position:relative;overflow:hidden;background:#090e0d;min-height:0;border-block:1px solid var(--edge)}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#map{cursor:grab;touch-action:none}
+#map:active{cursor:grabbing}
+.zoom{position:absolute;bottom:12px;left:12px;display:flex;align-items:stretch;border:1px solid #49514b;border-radius:8px;background:#131b19ed;overflow:hidden}
+.zoom button{background:transparent;border-radius:0;padding:3px 9px;font-size:12px;min-height:31px}
+.zoom button:hover{background:#425047}
+.zoom .icon{font-size:19px;min-width:31px;padding:0 6px}
+.zoom span{align-self:center;font:11px var(--mono);min-width:40px;text-align:center}
+#focus{border-inline:1px solid #414b46}
+#simlabel{position:absolute;left:12px;top:12px;background:#432b10;color:#ffd398;border:1px solid #895b23;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600;pointer-events:none}
+.legend{padding:10px 14px;min-height:44px;color:var(--muted);font-size:12px;display:flex;gap:9px 14px;align-items:center;flex-wrap:wrap}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:9px;height:9px;display:inline-block;background:var(--c);border-radius:2px}
+.legend .key{width:10px;height:10px;background:transparent;border:2px solid var(--accent);border-radius:50%}
+#caption{margin-left:auto}
+aside{display:flex;flex-direction:column;gap:13px;padding:17px}
+.question{gap:5px}
+h2{font-size:19px;letter-spacing:-.3px;font-weight:610}
+#number{font:13px var(--mono);color:var(--accent)}
+.nav{gap:5px}
+.nav button{height:30px;min-height:30px;width:31px;padding:3px;font-size:17px}
+#progress{width:100%;height:4px;border-radius:3px;background:#36423e;overflow:hidden}
+#done{display:block;height:100%;background:var(--accent)}
+#counts{margin-top:7px;font-size:12px;color:var(--muted)}
+.loupe{flex:1;min-height:138px;position:relative;overflow:hidden;border:1px solid #4d5750;border-radius:9px;background:#0d1412}
+#detail{cursor:crosshair}
+.loupeBar{font-size:12px;color:var(--muted);gap:5px}
+.loupeBar .group button{font-size:12px;min-height:26px;padding:4px 9px}
+#coords{font:12px var(--mono)}
+#decision{color:var(--accent);font-weight:600}
+.prompt{font-size:15px;font-weight:570}
+.hint{color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px}
+.answer{display:grid;grid-template-columns:1fr 1fr .95fr;gap:8px}
+.answer button{padding:9px 4px;min-height:42px}
+.answer button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+#yes{background:#070e0d;color:#fff;border-color:#53645c}
+#yes:hover{background:#33433d}
+#no{color:#17201c;background:#eee8d7}
+#no:hover{background:white}
+kbd{display:inline-grid;place-items:center;border:1px solid #87968e80;border-radius:4px;width:18px;height:19px;font:11px var(--mono);opacity:.86}
+.edits button{background:none;padding:3px 0;min-height:24px;color:var(--muted);font-size:13px}
+.edits button:hover{color:var(--ink)}
+#message{font-size:12px;color:var(--accent);text-align:center}
+footer{padding:12px 0;color:var(--muted);font-size:11px;gap:12px}
+.credits{gap:6px;flex-wrap:wrap}
+#shortcuts{padding:1px 0;min-height:24px;background:none;font-size:12px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid #53645c;border-radius:12px;padding:22px;width:min(430px,90vw)}
+dialog::backdrop{background:#030a08aa}
+dialog p{margin:13px 0}
+dialog p:last-of-type{color:var(--muted);font-size:13px}
+#error{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:24px}
+@media(max-height:770px){aside{gap:9px;padding:13px}header{padding:10px 0}footer{padding:7px 0}.tool{padding:9px 12px}}
+@media(max-width:970px){.legend{gap:7px 10px}.tool{gap:7px 8px;padding:9px}.group button{padding:5px 7px}.actions button{font-size:12px}main{gap:10px}.brand{font-size:22px}#caption{margin-left:0}}
+@media(max-width:790px){
+#shell{height:auto;min-height:100vh;padding:0 12px}
+header{flex-wrap:wrap;gap:10px;padding:12px 0}.brand{font-size:21px}.brand svg{width:29px;height:29px}
+.source{order:3;border:none;padding:0;flex-basis:100%}.source .eyebrow{display:none}h1{font-size:13px}.actions{margin-left:auto}
+main{grid-template-columns:100%;grid-template-rows:auto auto}
+aside{grid-row:1;gap:10px;padding:13px}.loupe{min-height:clamp(198px,37vh,375px)}
+.overview{height:min(79vh,660px);min-height:442px}.legend{font-size:11px}
+footer{align-items:flex-start}.credits{gap:4px}
+}
+@media(max-width:460px){.actions{gap:5px}.actions button{padding:5px 8px;font-size:11.5px}.actions svg{display:none}.brand{font-size:19px;gap:4px}.group button{font-size:12px}.legend{padding:9px}.tool{justify-content:space-between}#heat{font-size:11px}.question h2{font-size:17px}#caption{width:100%}}
+</style>
+</head>
+<body>
+<div id="shell">
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="9" stroke="#ffc065" stroke-width="2" fill="none"/><path d="M8 13c7-6 12 4 20-1M8 18c7-6 12 4 20-1M8 23c7-6 12 4 20-1" stroke="#ffc065" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="22" cy="22.9" r="4" stroke="#111817" stroke-width="1.6" fill="#ffc065"/></svg>AskInk</div>
+<div class="source"><div class="eyebrow">Vesuvius Challenge</div><h1 id="title"></h1></div>
+<div class="actions">
+<button class="outline" id="demo" hidden aria-pressed="false">Simulate answers</button>
+<button class="gold" id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="exportLabel">Export JSON</span></button>
+</div>
+</header>
+<main>
+<section class="panel overview" aria-label="Whole map">
+<div class="tool">
+<div class="group" aria-label="Map view" role="group">
+<button id="detector" title="Original detector score (D)">Detector</button>
+<button id="before" title="Starting rank (B)">Before</button>
+<button id="after" title="Updated rank preview (A)">After</button>
+</div>
+<button id="heat" title="Show score changes in color (H)" aria-pressed="true"><span class="check" aria-hidden="true"></span>Changes</button>
+</div>
+<div class="stage">
+<canvas id="map" aria-label="Overview of detector scores. Select a review point or drag to pan."></canvas>
+<span id="simlabel" hidden>Simulated answers</span>
+<div class="zoom">
+<button id="minus" class="icon" aria-label="Zoom out">−</button><span id="percent"></span><button id="plus" class="icon" aria-label="Zoom in">+</button>
+<button id="focus" title="Zoom to the current point">Locate</button>
+<button id="fit" title="Fit map to view (F)">Fit</button>
+</div>
+</div>
+<div class="legend">
+<span><i class="key"></i>Current</span>
+<span id="raised"><i style="--c:var(--up)"></i>Raised</span>
+<span id="lowered"><i style="--c:var(--down)"></i>Lowered</span>
+<span id="caption"></span>
+</div>
+</section>
+<aside class="panel" aria-label="Point review">
+<div class="question">
+<h2>Point <span id="number"></span></h2>
+<div class="nav"><button id="prev" aria-label="Previous point" title="Previous point (left arrow)">←</button><button id="next" aria-label="Next point" title="Next point (right arrow)">→</button></div>
+</div>
+<div>
+<div id="progress" role="progressbar" aria-label="Points reviewed" aria-valuemin="0"><span id="done"></span></div>
+<p id="counts"></p>
+</div>
+<div class="row loupeBar">
+<div class="group" role="group" aria-label="Detail source"><button id="cropMap" title="Raw detector detail">Detector</button><button id="photo" hidden title="Registered infrared image (R)">Infrared</button></div>
+<span id="coords"></span>
+</div>
+<div class="loupe"><canvas id="detail" aria-label="Magnified view centered on the current pixel"></canvas></div>
+<div>
+<div class="row"><p class="prompt">Is there ink at the crosshair?</p><span id="decision"></span></div>
+<p class="hint" id="hint">Skip unless you have evidence beyond this score.</p>
+</div>
+<div class="answer">
+<button id="yes" title="Mark ink (I or 1)">Ink <kbd>I</kbd></button>
+<button id="no" title="Mark clear (C or 2)">Clear <kbd>C</kbd></button>
+<button id="skip" title="Skip this point (S or 3)">Skip <kbd>S</kbd></button>
+</div>
+<div class="row edits">
+<button id="undo" title="Undo last answer (Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+<span id="message" role="status"></span>
+<button id="reset">Reset</button>
+</div>
+</aside>
+</main>
+<footer>
+<div class="credits"><span>Local review · Approximate preview</span><span> · </span><span id="credit" hidden></span> <a href="https://scrollprize.org/data" target="_blank" rel="noopener noreferrer">Vesuvius Challenge</a><span id="cc" hidden> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></span></div>
+<button id="shortcuts">Help &amp; keys</button>
+</footer>
+</div>
+<dialog id="intro">
+<h2>One photo · 32 points</h2>
+<p id="how">Judge the center of each amber crosshair on the infrared photograph. Use the surrounding writing for context. If a fiber, damage or a faint mark leaves you unsure, skip it.</p>
+<p><b>I</b> for ink &nbsp; · &nbsp; <b>C</b> for clear &nbsp; · &nbsp; <b>S</b> to skip &nbsp; · &nbsp; <b>Z</b> to undo</p>
+<p>Work for up to three minutes. The timer starts below. When you finish or time runs out, choose <b>Export JSON</b> and return the downloaded file to your coordinator. It contains your answers and timing. Nothing is uploaded automatically.</p>
+<button class="gold" id="begin">Start review</button>
+</dialog>
+<dialog id="help">
+<h2>Review a point</h2>
+<p>The amber crosshair is centered on one pixel. The close-up always shows the original detector or, if provided, a registered infrared photograph. A high score alone cannot establish ink.</p>
+<p>Mark visible ink with <b>I</b>, clear papyrus with <b>C</b> or uncertainty with <b>S</b>. Use the arrow keys to revisit points and <b>Z</b> to undo. Click a dot on the map to jump there.</p>
+<p><b>D</b> shows the detector. <b>B</b> shows the initial rank. <b>A</b> previews updated ranks. <b>H</b> colors changes and <b>R</b> toggles infrared when available. Drag to pan, scroll to zoom, or use <b>F</b> to fit.</p>
+<p>Export JSON before closing. Skips and unanswered points are saved as null. The preview uses 8-bit inputs and approximate corrections. Only trust marks you can verify independently. Export records answers, review status and whether answers were simulated. No answers leave this computer automatically.</p>
+<form method="dialog"><button class="gold">Close</button></form>
+</dialog>
+<div id="error" role="status">Loading detector map…</div>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+async function start() {
+  const data=JSON.parse($("payload").textContent);
+  const {width:W,height:H,pitch,questions:q}=data, n=q.length;
+  if (!Number.isInteger(W)||!Number.isInteger(H)||W<1||H<1||!(pitch>0)||!Number.isFinite(pitch)) throw Error("Incorrect map dimensions or pitch.");
+  if (!n) throw Error("There are no points to review in this map.");
+  const bitmap=(w,h)=>{const c=document.createElement("canvas"); c.width=w;c.height=h;return c};
+  async function decode(src) {
+    if(typeof src!=="string" || !src.startsWith("data:image/png;base64,")) throw Error("An embedded PNG is missing.");
+    const image=new Image(); image.src=src;await image.decode();
+    if(image.naturalWidth!==W||image.naturalHeight!==H) throw Error("The input images must have matching dimensions.");
+    return image;
+  }
+  const sheet=bitmap(W,H), ctx=sheet.getContext("2d",{willReadFrequently:true});
+  async function gray(src) {
+    const img=await decode(src);
+    ctx.drawImage(img,0,0);
+    const bytes=ctx.getImageData(0,0,W,H).data, pixels=new Uint8Array(W*H);
+    for(let i=0;i<pixels.length;i++) pixels[i]=bytes[i*4];
+    return pixels;
+  }
+  const raw=data.raw?await gray(data.raw):null, base=data.base?await gray(data.base):null, available=await gray(data.mask);
+  const photo=data.reference?await decode(data.reference):null;
+  const sim=data.truth;
+  const trial=!!data.trial_id, masked=trial && !!photo;
+  if(trial && sim)throw Error("Trial form contains reference answers.");
+  const compact=data.update_mode==="compact";
+  const times=Array(n).fill(null);
+  let started,finishedAt=null;
+  let expired=false;
+  const limit=180000;
+  const elapsed=()=>Math.round(performance.now()-started);
+  if(trial){
+    document.querySelector(".tool").hidden=true;
+    document.querySelector(".overview").style.gridTemplateRows="minmax(0,1fr) auto";
+    if(!photo){
+      $("intro").querySelector("h2").textContent="One field · 32 points";
+      labelIntro();
+    }
+    function labelIntro(){$("how").textContent="Use independent evidence for each point. Skip any location you cannot verify. The detector alone cannot establish ink."}
+    $("cropMap").hidden=true;
+    $("photo").disabled=true;
+    $("reset").hidden=true;
+    $("map").setAttribute("aria-label",masked?"Registered photo":"Source detector");
+    document.querySelector(".credits span").textContent=masked?"Photo-only trial":"Detector trial";
+    $("help").querySelectorAll("p")[2].textContent="This timed study hides the updates. Use the full field and detail to judge the center. Drag or scroll the overview, use F to fit. Press S if uncertain. Export once even if the time limit expires.";
+  }
+  for(const [x,y] of q) if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=W||y>=H||!available[y*W+x]) throw Error("A review point lies outside the available map.");
+  if(sim && (sim.length!==n || sim.some(v=>v!==null&&v!==0&&v!==1))) throw Error("Invalid simulated answers.");
+  const diff=new Float32Array(W*H), manual=Array(n).fill(null), seen=Array(n).fill(false), undo=[];
+  let revealed=false;
+  let current=0,mode="after",heat=true,infrared=!!photo,demo=false,manualIndex=0;
+  let zoom=1,cx=W/2,cy=H/2,view=null;
+  const answers=()=>demo?sim:manual;
+  const completed=i=>demo||seen[i];
+  const pressed=(id,on)=>$(id).setAttribute("aria-pressed",String(on));
+  const label=(id,s)=>$(id).textContent=s;
+  label("title",data.title); $("title").title=data.title; document.title="AskInk · "+data.title;
+  const knownPhoto=photo && ((sim && W===2060 && H===3440 && pitch===8.64)||data.optical);
+  $("credit").hidden=$("cc").hidden=!knownPhoto;
+  if(knownPhoto) {
+    label("credit","D. Russo · IR Truth 9 µm · ");
+    const link=document.createElement('a');
+    link.href='https://github.com/DomRusso2/ir-truth-9um/tree/7e96b969d3a1407504db4826543136573bda78b8';
+    link.textContent='Source';link.target='_blank';link.rel='noopener noreferrer';
+    $("credit").appendChild(link);
+    const credit=document.createElement("p");
+    credit.textContent="P.Herc. 343P. Vesuvius Challenge CT scans and annotations by G. Angelotti et al. Infrared photograph registered by D. Russo. The crosshairs mark selected locations on the registered grid. Data derivatives under CC BY-NC 4.0.";
+    $("help").insertBefore(credit,$("help").querySelector("form"));
+  }
+  if(sim && !knownPhoto) {
+    $("credit").hidden=$("cc").hidden=false;
+    label("credit",data.credits||"Published labels · ");
+    const link=document.createElement('a');link.href="https://github.com/salasana7/papyrus-repair/tree/bae01dea0e894d54e7e5ff9cf4f21455c4dad67d";
+    link.textContent='Source';link.target='_blank';link.rel='noopener noreferrer';
+    $("credit").appendChild(link);
+  }
+  $("demo").hidden=!sim; $("photo").hidden=!photo;
+  $("progress").setAttribute("aria-valuemax",n);
+  const sigma=(compact?200:400)/pitch,radius=Math.ceil(3*sigma);
+  function adjust(i,oldValue,newValue) {
+    const [x,y]=q[i], peak=base[y*W+x]/255;
+    const contribution=v=>v===null?0:v-peak;
+    const amount=(compact ? .375 : .75)*(contribution(newValue)-contribution(oldValue));
+    const x0=Math.max(0,x-radius), x1=Math.min(W-1,x+radius);
+    const y0=Math.max(0,y-radius), y1=Math.min(H-1,y+radius);
+    if(amount!==0) for(let yy=y0;yy<=y1;yy++) for(let xx=x0;xx<=x1;xx++) {
+      const j=yy*W+xx;
+      if(!available[j]) continue;
+      const d2=((xx-x)**2+(yy-y)**2)/(sigma*sigma);
+      if(d2>9) continue;
+      const b=(peak-base[j]/255)/.5;
+      diff[j]+=amount*Math.exp(-.5*(d2+b*b));
+    }
+    return [x0,y0,x1-x0+1,y1-y0+1];
+  }
+  function paint(x=0,y=0,w=W,h=H) {
+    if(masked){ctx.drawImage(photo,0,0);return}
+    if(trial)mode="detector";
+    const pixels=ctx.createImageData(w,h), d=pixels.data;
+    const active=mode==="after", color=active&&heat;
+    let k=0;
+    for(let yy=y;yy<y+h;yy++) for(let j=yy*W+x,end=j+w;j<end;j++,k+=4) {
+      if(!available[j]) {d[k]=28;d[k+1]=35;d[k+2]=33;d[k+3]=255;continue}
+      const change=active?diff[j]:0;
+      const score=Math.min(1,Math.max(0,mode==="detector"?raw[j]/255:base[j]/255+change));
+      const t=color?Math.min(.78,Math.abs(change)*2.8):0, b=1-t;
+      d[k]=(242-218*score)*b+(change>0?31:246)*t;
+      d[k+1]=(237-210*score)*b+(change>0?196:102)*t;
+      d[k+2]=(220-195*score)*b+(change>0?189:79)*t;
+      d[k+3]=255;
+    }
+    ctx.putImageData(pixels,x,y);
+  }
+  function context(id) {
+    const c=$(id),w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)) {c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const g=c.getContext("2d");
+    g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle="#0b1110";g.fillRect(0,0,w,h);
+    return {g,w,h};
+  }
+  function bar(g,x,y,len,name) {
+    g.save();g.font="11px monospace";g.textAlign="center";
+    const bw=Math.max(g.measureText(name).width+18,len+16);
+    g.fillStyle="rgba(7,14,13,.82)";g.fillRect(x-bw,y-34,bw,34);
+    g.fillStyle="#fff9e8";g.fillText(name,x-bw/2,y-17);
+    g.fillRect(x-(bw+len)/2,y-10,len,2);g.restore();
+  }
+  function overview() {
+    const {g,w,h}=context("map");
+    const scale=Math.min((w-22)/W,(h-68)/H)*zoom;
+    if (scale<=0) return;
+    const bound=(v,range,win)=>Math.max(Math.min(range/2,win/2),Math.min(v,range-Math.min(range/2,win/2)));
+    cx=bound(cx,W,(w-22)/scale);cy=bound(cy,H,(h-68)/scale);
+    const ox=w/2-cx*scale,oy=(h-46)/2-cy*scale;
+    view={ox,oy,scale,w,h};
+    g.imageSmoothingQuality="high";g.drawImage(sheet,ox,oy,W*scale,H*scale);
+    g.save();g.beginPath();g.rect(0,0,w,h-47);g.clip();
+    q.forEach(([x,y],i)=>{
+      if(i===current)return;
+      const px=ox+(x+.5)*scale,py=oy+(y+.5)*scale;
+      g.beginPath();g.arc(px,py,completed(i)?3.5:2.5,0,Math.PI*2);
+      g.fillStyle=completed(i)?(answers()[i]===null?"#899793":answers()[i]?"#3fcfc4":"#ff977f"):"#fbf8ea";
+      g.strokeStyle="#111713";g.lineWidth=1;g.fill();g.stroke();
+    });
+    const [x,y]=q[current], px=ox+(x+.5)*scale,py=oy+(y+.5)*scale;
+    g.beginPath();g.arc(px,py,9,0,Math.PI*2);
+    for(let i=0;i<4;i++){const u=Math.cos(Math.PI*i/2),v=Math.sin(Math.PI*i/2);g.moveTo(px+u*7,py+v*7);g.lineTo(px+u*15,py+v*15)}
+    g.strokeStyle="#15110a";g.lineWidth=4.5;g.stroke();g.strokeStyle="#ffc15d";g.lineWidth=2.3;g.stroke();
+    g.beginPath();g.arc(px,py,2.8,0,Math.PI*2);g.fillStyle="#ffc15d";g.fill();g.strokeStyle="#281902";g.lineWidth=1.1;g.stroke();
+    g.restore();
+    const mm=[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100].filter(m=>m*1000*scale/pitch<Math.min(105,w-219)).pop();
+    if(mm)bar(g,w-10,h-10,mm*1000*scale/pitch,mm+" mm");
+    label("percent",Math.round(100*zoom)+"%");
+  }
+  const crop=bitmap(1,1);
+  function detail() {
+    const {g,w,h}=context("detail"),[x,y]=q[current];
+    const scale=Math.min(w,h)*pitch/3000;
+    if(scale<=0) return;
+    const ox=w/2-(x+.5)*scale,oy=h/2-(y+.5)*scale;
+    if(infrared) {
+      g.imageSmoothingQuality="high";g.drawImage(photo,ox,oy,W*scale,H*scale);
+    } else {
+      const x0=Math.max(0,Math.floor(-ox/scale)),y0=Math.max(0,Math.floor(-oy/scale));
+      const nx=Math.min(W,Math.ceil((w-ox)/scale))-x0,ny=Math.min(H,Math.ceil((h-oy)/scale))-y0;
+      crop.width=nx;crop.height=ny;
+      const z=crop.getContext("2d"),im=z.createImageData(nx,ny);
+      for(let r=0,k=0;r<ny;r++)for(let j=(r+y0)*W+x0,end=j+nx;j<end;j++,k+=4){
+        if(!available[j]) continue;
+        const a=raw[j]/255;
+        im.data[k]=242-218*a;im.data[k+1]=237-210*a;im.data[k+2]=220-195*a;im.data[k+3]=255;
+      }
+      z.putImageData(im,0,0);
+      g.imageSmoothingQuality="high";g.drawImage(crop,ox+x0*scale,oy+y0*scale,nx*scale,ny*scale);
+    }
+    g.save();g.translate(w/2,h/2);g.beginPath();
+    for(let i=0;i<4;i++) {g.moveTo(2,0);g.lineTo(18,0);g.rotate(Math.PI/2)}
+    g.strokeStyle="#311e05";g.lineWidth=3;g.stroke();
+    g.strokeStyle="#ffba45";g.lineWidth=1.5;g.stroke();g.restore();
+    bar(g,w-7,h-7,500*scale/pitch,"0.5 mm");
+  }
+  function update() {
+    const a=answers(),ink=a.filter(v=>v===1).length,clear=a.filter(v=>v===0).length;
+    const count=demo?n:seen.filter(Boolean).length,finished=count===n;
+    label("number",(current+1)+" / "+n);
+    label("counts",count+" reviewed · "+ink+" ink · "+clear+" clear · "+(count-clear-ink)+" skipped");
+    $("done").style.width=100*count/n+"%";
+    $("progress").setAttribute("aria-valuenow",count);
+    label("coords","x "+q[current][0]+"  y "+q[current][1]);
+    label("decision",completed(current)?(a[current]===null?"Skipped":a[current]?"Ink":"Clear"):"");
+    label("hint",demo?"Simulated from reference labels. Return to manual review to edit.":infrared?"Registered infrared photograph. Skip uncertain alignments.":"Skip unless you have evidence beyond this score.");
+    if(!trial||finished||expired)label("message",demo?"Simulation":finished?"Review complete":revealed?"Key seen · no labels":trial?(expired?"Export JSON":""):"");
+    label("exportLabel",demo?"Export simulation":revealed?"Export exposed":"Export JSON");
+    label("demo",demo?"Return to manual":"Simulate answers");
+    label("caption",mode==="detector"?"Detector · dark = higher":mode==="before"?"Starting rank · dark = higher":"Updated rank · dark = higher");
+    if(trial)label("caption",masked?"Infrared · detector hidden":"Source only · changes hidden");
+    if(!trial&&compact)label("caption","Compact · "+$("caption").textContent);
+    if(data.level)label("caption","L"+data.level+" grid · "+$("caption").textContent);
+    $("raised").hidden=$("lowered").hidden=trial||mode!=="after"||!heat;
+    $("simlabel").hidden=!demo;
+    $("undo").disabled=expired||demo||!undo.length;
+    $("reset").disabled=trial||demo||!count;
+    $("prev").disabled=current===0;$("next").disabled=current===n-1;
+    pressed("photo",infrared);pressed("cropMap",!infrared);pressed("demo",demo);
+    pressed("heat",mode==="after"&&heat);
+    ["detector","before","after"].forEach(k=>pressed(k,mode===k));
+    ["yes","no","skip"].forEach((id,i)=>{
+      $(id).disabled=expired||demo;
+      pressed(id,completed(current)&&a[current]===[1,0,null][i]);
+    });
+    overview();detail();
+  }
+  function jump(i) {
+    current=Math.max(0,Math.min(n-1,i));
+    if(zoom>1) [cx,cy]=q[current];
+    update();
+  }
+  function answer(value) {
+    if(demo||expired||(trial&&elapsed()>=limit))return;
+    const i=current,old=manual[i];
+    undo.push({i,old,reviewed:seen[i],time:times[i]});
+    times[i]=elapsed();
+    manual[i]=value;seen[i]=true;
+    if (seen.every(Boolean))finishedAt=times[i];
+    const rect=trial?null:adjust(i,old,value);
+    if(!trial){if(mode==="after")paint(...rect);else{mode="after";paint()}}
+    let k=i;
+    if(!seen.every(Boolean))do{k=(k+1)%n}while(seen[k]);
+    jump(k);
+  }
+  function rebuild() {
+    diff.fill(0);answers().forEach((v,i)=>{if(v!==null)adjust(i,null,v)});
+    mode="after";paint();update();
+  }
+  $("yes").onclick=()=>answer(1);$("no").onclick=()=>answer(0);$("skip").onclick=()=>answer(null);
+  $("prev").onclick=()=>jump(current-1);$("next").onclick=()=>jump(current+1);
+  $("undo").onclick=()=>{
+    if(!undo.length||demo||expired||(trial&&elapsed()>=limit))return;
+    const {i,old,reviewed,time}=undo.pop();
+    times[i]=time;finishedAt=null;
+    const rect=trial?null:adjust(i,manual[i],old);
+    manual[i]=old;seen[i]=reviewed;
+    if(!trial&&mode==="after")paint(...rect);
+    jump(i);
+  };
+  $("reset").onclick=()=>{
+    if(demo||!confirm("Clear all manual answers and undo history?"))return;
+    undo.length=0;times.fill(null);finishedAt=null;seen.fill(false);manual.fill(null);current=0;zoom=1;rebuild();
+  };
+  $("demo").onclick=()=>{
+    if(!sim)return;
+    if (!demo) {
+      manualIndex=current;
+      if (seen.some(Boolean)) {
+        let tp=0,fn=0,fp=0,tn=0,skipped=0,unknown=0;
+        seen.forEach((flag,i)=>{
+          if(!flag)return;
+          if(manual[i]===null) skipped++;
+          else if(sim[i]===null)unknown++;
+          else if(sim[i]===1) manual[i]===1 ? tp++ : fn++;
+          else manual[i]===1 ? fp++ : tn++;
+        });
+        alert("Your marked points compared with the reference"+(revealed?" (previously shown)":"")+"\n\nInk found "+tp+"   ·   Missed "+fn+"\nClear correct "+tn+"   ·   False ink "+fp+"\nSkipped "+skipped+"   ·   No reference "+unknown+"\n\nLook for missed strokes before accepting changes. The next view uses simulated answers.");
+      }
+      revealed=true;
+    } else current=manualIndex;
+    demo=!demo;zoom=1;rebuild();
+  };
+  $("export").onclick=()=>{
+    const payload={key:data.key,trial_id:data.trial_id||null,elapsed_ms:finishedAt??(trial?Math.min(limit,elapsed()):elapsed()),last_action_ms:demo?null:times,answers:answers(),source:demo?"simulation":"review",reference_answers_shown:revealed,reviewed:demo?Array(n).fill(true):seen};
+    const file=new Blob([JSON.stringify(payload)+"\n"],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(file);
+    a.download=data.filename||"askink-"+(demo?"simulated":"answers")+".json";
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  };
+  $("shortcuts").onclick=()=>$("help").showModal();
+  for(const m of ["detector","before","after"])$(m).onclick=()=>{mode=m;paint();update()};
+  $("heat").onclick=()=>{heat=mode==="after"?!heat:true;mode="after";paint();update()};
+  $("photo").onclick=()=>{if(photo){infrared=true;update()}};
+  $("cropMap").onclick=()=>{infrared=false;update()};
+  function changeZoom(factor,x=view.w/2,y=(view.h-46)/2) {
+    const z=Math.min(30,Math.max(1,zoom*factor));
+    cx+=(x-view.w/2)*(1-zoom/z)/view.scale;
+    cy+=(y-(view.h-46)/2)*(1-zoom/z)/view.scale;
+    zoom=z;overview();
+  }
+  $("plus").onclick=()=>changeZoom(1.5);$("minus").onclick=()=>changeZoom(1/1.5);
+  $("fit").onclick=()=>{zoom=1;overview()};
+  $("focus").onclick=()=>{zoom=Math.max(3,zoom);[cx,cy]=q[current];overview()};
+  const c=$("map");
+  c.onwheel=e=>{e.preventDefault();changeZoom(e.deltaY>0 ? .8 : 1.25,e.offsetX,e.offsetY)};
+  let drag=null;
+  c.onpointerdown=e=>{
+    if(e.button!==0||drag)return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx,cy,moved:false};
+    c.setPointerCapture(e.pointerId);
+  };
+  c.onpointermove=e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(drag.moved||Math.hypot(dx,dy)>4){drag.moved=true;cx=drag.cx-dx/view.scale;cy=drag.cy-dy/view.scale;overview()}
+  };
+  c.onpointerup=e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    if(!drag.moved){
+      let best=18,index=-1;
+      q.forEach(([x,y],i)=>{
+        const d=Math.hypot(view.ox+(x+.5)*view.scale-e.offsetX,view.oy+(y+.5)*view.scale-e.offsetY);
+        if(d<best){best=d;index=i}
+      });
+      if(index>=0)jump(index);
+    }
+    drag=null;
+  };
+  c.onpointercancel=c.onlostpointercapture=()=>{drag=null};
+  document.addEventListener("keydown",e=>{
+    if($("intro").open||$("help").open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+    const id=({i:"yes",c:"no",s:"skip","1":"yes","2":"no","3":"skip",z:"undo",a:"after",d:"detector",b:"before",h:"heat",f:"fit",r:photo?(infrared?"cropMap":"photo"):null,"?":"shortcuts",arrowleft:"prev",arrowright:"next","+":"plus","-":"minus"})[e.key.toLowerCase()];
+    if(id&&$(id)){e.preventDefault();$(id).click()}
+  });
+  if(trial)for(const id of ["heat","before","after","detector","cropMap","photo","demo","reset"])$(id).disabled=true;
+  paint();update();$("error").hidden=true;
+  started=performance.now();
+  if(trial){
+    let timer;
+    function tick(){
+      const left=Math.max(0,Math.ceil((limit-elapsed())/1000));
+      if(left===0){
+        expired=true;
+        clearInterval(timer);
+        update();
+      }
+      label("message",expired||seen.every(Boolean)?"Export JSON":Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+" left");
+    }
+    $("intro").oncancel=e=>e.preventDefault();
+    $("intro").showModal();
+    $("begin").onclick=()=>{
+      $("intro").close();
+      started=performance.now();
+      tick();timer=setInterval(tick,200);
+    };
+  }
+  const resize=new ResizeObserver(()=>{overview();detail()});
+  resize.observe(c.parentNode);resize.observe($("detail").parentNode);
+}
+start().catch(err=>{$("error").textContent="Cannot load AskInk. "+err.message});
+</script>
+</body>
+</html>

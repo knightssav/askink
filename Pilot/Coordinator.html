@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AskInk · Coordinator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#152f29;font:16px/1.52 system-ui,sans-serif}main{max-width:890px;margin:0 auto;padding:30px 22px}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #b6c2b9;padding-bottom:14px;align-items:center}header b{font-size:23px;letter-spacing:-1.2px}header span,small{font:12px ui-monospace,monospace;color:#457066;letter-spacing:1px}h1{font-size:clamp(26px,5vw,40px);letter-spacing:-1.5px;margin:24px 0 8px;line-height:1.16}p{margin:9px 0 15px;max-width:77ch}.forms{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));margin:24px 0 15px}label{padding:18px;background:white;border:1px solid #b6c2b9;border-radius:12px;font-weight:650}input{display:block;max-width:100%;margin-top:10px;}button,::file-selector-button{font:600 14px system-ui;padding:10px 14px;border-radius:7px;border:0;background:#126557;color:white;cursor:pointer}::file-selector-button{background:#e5eee8;color:#16483e}button:disabled{opacity:.45}#results{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #d3ddd5}th:first-child,td:first-child{text-align:left}#err{color:#9a2e15}footer{margin-top:30px;border-top:1px solid #b6c2b9;color:#52665f;font-size:13px}a{color:inherit}
+</style></head>
+<body><main><header><b>AskInk</b><span>COORDINATOR ONLY</span></header>
+<h1>How did the two reviews go?</h1>
+<p>Use one return from each form. Keep this page away from reviewers until both sessions are complete. All calculations happen in this browser.</p>
+<div class="forms"><label>Form A<input type="file" id="a" accept=".json"></label><label>Form B<input type="file" id="b" accept=".json"></label></div>
+<button id="score">Score reviews</button> <button id="save" disabled>Save summary</button>
+<p role="alert" id="err"></p><div id="results" aria-live="polite"></div>
+<p>Only positions with published references can be scored. The rate counts correct scored calls per elapsed minute, including time spent skipping. An answer outside the reference area cannot be judged. Inspect ink misses even when clear calls dominate.</p>
+<p>This is a practice comparison on one fragment. Different reviewers, a small sample and registration uncertainty limit interpretation. The Python scorer in the release also checks changes in the surrounding map.</p>
+<footer><p>P.Herc. 343P · Vesuvius Challenge CT Scans of Herculaneum Papyri, G. Angelotti et al. · D. Russo, <a href="https://github.com/DomRusso2/ir-truth-9um">IR Truth</a> · Y. Nader, v8-in. Point references derived from aligned ink and clear masks under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p></footer>
+</main><script>
+const data={"id": "10b91573061b21fac2bf5509dd1108e5", "forms": [{"letter": "A", "policy": "Uncertainty", "key": "44d9d87d2eaf9ef5aabe6312e075964d2049cdd13361985b1aa568b8ec169034", "truth": [null, 0, 1, 0, null, null, null, null, 0, 0, 0, null, null, 0, 0, null, null, 1, 1, null, 0, null, 1, 0, null, null, null, 0, null, 0, 0, 1]}, {"letter": "B", "policy": "AskInk", "key": "22cf7be383e49dffbd981e24b357556cea91d23c72364bda08a3bba409d7e041", "truth": [null, null, 0, 0, 0, null, 0, 0, 0, null, null, null, 0, 0, null, 0, null, 1, 0, null, null, null, 1, null, null, 0, 0, 0, null, 0, 1, 0]}]};
+const $=id=>document.getElementById(id);
+let result;
+function grade(d,s) {
+  const check=(condition,msg)=>{if(!condition)throw Error("Form "+s.letter+" — "+msg)};
+  check(d&&d.source==="review"&&d.reference_answers_shown===false&&d.trial_id===data.id&&d.key===s.key,"select the original JSON for this form.");
+  check([d.answers,d.reviewed,d.last_action_ms].every(a=>Array.isArray(a)&&a.length===32)&&Number.isInteger(d.elapsed_ms)&&d.elapsed_ms>=0&&d.elapsed_ms<=180000,"incomplete record.");
+  const r={form:s.letter,policy:s.policy,seconds:d.elapsed_ms/1000,inkFound:0,inkMissed:0,clearCorrect:0,falseInk:0,unknown:0,skips:0,untouched:0};
+  for(let i=0;i<32;i++){
+    const a=d.answers[i],t=s.truth[i],seen=d.reviewed[i],ms=d.last_action_ms[i];
+    check(typeof seen==="boolean"&&[null,0,1].includes(a)&&(seen?(Number.isInteger(ms)&&ms>=0&&ms<=d.elapsed_ms):a===null&&ms===null),"unexpected value or time at point "+(i+1));
+    if(!seen)r.untouched++;
+    else if(a===null)r.skips++;
+    else if(t===null)r.unknown++;
+    else if(t) a ? r.inkFound++ : r.inkMissed++;
+    else a ? r.falseInk++ : r.clearCorrect++;
+  }
+  r.scorable=r.inkFound+r.clearCorrect+r.inkMissed+r.falseInk;
+  r.correctPerMin=r.seconds?Math.round((r.inkFound+r.clearCorrect)*60000/r.seconds)/1000:null;
+  return r;
+}
+$("score").onclick=async()=>{
+  $("save").disabled=true;$("err").textContent="";$("results").textContent="";
+  try {
+    result=await Promise.all(["a","b"].map(async(id,i)=>{
+      const file=$(id).files[0];
+      if(!file||file.size>1e5)throw Error("Choose both unmodified review files.");
+      return grade(JSON.parse(await file.text()),data.forms[i])
+    }));
+    const table=document.createElement("table");
+    const fields={policy:"Selection method",seconds:"Elapsed seconds",scorable:"Scored answers",inkFound:"Ink found",inkMissed:"Ink missed",clearCorrect:"Clear correct",falseInk:"False ink",unknown:"No reference",skips:"Skipped",untouched:"Untouched",correctPerMin:"Correct scored calls / minute"};
+    for(const [key,label] of Object.entries({form:"Review",...fields})){
+      const row=table.insertRow();[label,...result.map(r=>r[key]??"—")].forEach((v,i)=>{
+        const cell=document.createElement(!i||key==="form"?"th":"td");cell.textContent=v;row.append(cell);
+      });
+    }
+    $("results").append(table);$("save").disabled=false;
+  } catch(e){$("err").textContent=e.message}
+};
+for(const id of ["a","b"])$(id).onchange=()=>{$("save").disabled=true;$("results").textContent=""};
+$("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({trial_id:data.id,results:result},null,2)],{type:"application/json"}));
+  a.download="askink-summary.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+</script></body></html>

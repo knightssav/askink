@@ -1,0 +1,32 @@
+PASS 0841 grid-0 supervision_mask 32 0 0 0 0 0
+PASS 0841 grid-0 inklabels 16 0 0 0 0 0
+PROBE 0841 grid-0 0.0 empty 0
+PROBE 0841 grid-0 0.05 empty 0
+PASS 0841 grid-2 supervision_mask 32 32 32 0 0 0
+PASS 0841 grid-2 inklabels 21 21 21 0 0 0
+PROBE 0841 grid-2 0.0 ok 31
+PROBE 0841 grid-2 0.05 ok 10
+PASS 0009b grid-0 supervision_mask 32 0 0 0 0 0
+PASS 0009b grid-0 inklabels 17 0 0 0 0 0
+PROBE 0009b grid-0 0.0 empty 0
+PROBE 0009b grid-0 0.05 empty 0
+PASS 0009b grid-2 supervision_mask 32 32 32 0 0 0
+PASS 0009b grid-2 inklabels 18 18 18 0 0 0
+PROBE 0009b grid-2 0.0 ok 26
+PROBE 0009b grid-2 0.05 ok 11
+PASS w058 grid-0 supervision_mask 32 13 4 2 0 0
+PASS w058 grid-0 inklabels 18 8 3 2 0 0
+PROBE w058 grid-0 0.0 ok 4
+PROBE w058 grid-0 0.05 filtered 0
+PASS w058 grid-2 supervision_mask 32 32 32 9 2 0
+PASS w058 grid-2 inklabels 22 22 22 7 1 0
+PROBE w058 grid-2 0.0 ok 31
+PROBE w058 grid-2 0.05 ok 6
+PASS w060 grid-0 supervision_mask 27 7 1 1 0 0
+PASS w060 grid-0 inklabels 13 4 0 0 0 0
+PROBE w060 grid-0 0.0 ok 1
+PROBE w060 grid-0 0.05 filtered 0
+PASS w060 grid-2 supervision_mask 27 27 27 6 5 1
+PASS w060 grid-2 inklabels 11 11 11 2 1 0
+PROBE w060 grid-2 0.0 ok 25
+PROBE w060 grid-2 0.05 ok 2

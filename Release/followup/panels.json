@@ -1,0 +1,66 @@
+{
+  "repository": "Alex55288/inkbench",
+  "commit": "a0ff572c88a669b115255c95e8a58aaeba7d37c3",
+  "cases": [
+    {
+      "id": "pherc0139-w016",
+      "source": {
+        "file": "figures/gt_GTC_pherc0139-w016_heldout_labels_single_ens.png",
+        "sha256": "f83f0d4996eabe1fc09d944a167d2945efdd27910128f9ad8b0f09438efae624"
+      },
+      "archive": "panels/pherc0139-w016.npz",
+      "archive_sha256": "dfb8561293f11f308bdc4c0dddc008bdd887419037ba6fe1579ac27fec08d73d",
+      "shape": [
+        481,
+        2152
+      ],
+      "microns": 9.596,
+      "supported_pixels": 176944
+    },
+    {
+      "id": "pherc1667-w029",
+      "source": {
+        "file": "figures/gt_GTC_pherc1667-w029_heldout_labels_single_ens.png",
+        "sha256": "6872fe581213c26489e2b7d8a32487bfc7972ce9f55764b23645089b490b6c39"
+      },
+      "archive": "panels/pherc1667-w029.npz",
+      "archive_sha256": "39671d718dede57e42b7fed4b13a955b846ef784611178887bcb935a2f2a6cb2",
+      "shape": [
+        602,
+        279
+      ],
+      "microns": 9.596,
+      "supported_pixels": 125497
+    },
+    {
+      "id": "pherc0814-46527",
+      "source": {
+        "file": "figures/gt_GT_pherc0814-46527_heldout_labels_single_ens.png",
+        "sha256": "b34b3b979218553100567ecafd2809f02b63eea944cdb6642d8373cde601a98f"
+      },
+      "archive": "panels/pherc0814-46527.npz",
+      "archive_sha256": "ef18d00ae71568e051109e6fcfd912cf66925614773be60fcf22e0796e693cc6",
+      "shape": [
+        411,
+        559
+      ],
+      "microns": 9.596,
+      "supported_pixels": 158753
+    }
+  ],
+  "notes": "All 3 published held-out label panels in Alex Clark inkbench gt_figure.py, native grid pooled 4 x 2.399 microns, published human labels (author description), validation mask on training scrolls, not whole-scroll holdout. Predictions clipped to [2,99.5] percentiles, saved in 8-bit. Support restricted to pixels nonzero on at least one detector (validation guaranteed by plotting code, excludes pixels clipped to zero on both even if labeled). detector=seed42 step75000; ensemble=z-scored 14-checkpoint mean. Label values include no separate validation mask.",
+  "scripts": [
+    {
+      "file": "gt_figure.py",
+      "sha256": "cda54caa5bdad4bdca02d36744db6f44be6a86f1d109543260a3e2aa0b808cfe"
+    },
+    {
+      "file": "readz2.py",
+      "sha256": "f13ab9dac4005c10232b023b3235d531120bbf6010505019b0da651b84880f54"
+    },
+    {
+      "file": "gt_crop.py",
+      "sha256": "3942774c2093e281f450391d23a49d2469c18bc1e8cdb9603e2a8267b5df6ae2"
+    }
+  ]
+}

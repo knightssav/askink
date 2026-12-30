@@ -1,0 +1,20 @@
+# How I would judge this entry
+
+**Decision — enter it as a practical ink annotation contribution.** I would shortlist the interoperability result for technical review. I would not place it first for the $20,000 award on the present evidence. The strongest reason to advance it is a measured loss of useful work in a real label pipeline and a working fix. The largest gap is demonstrated use by annotators with independent evidence. This assessment is a judgment call, not an official score.
+
+| Perspective | Why it might advance | What could stop it |
+|---|---|---|
+| Technical | Two plans with 123 reference answers each. Verified 5 versus 123 surviving positions at level 2 through real Villa conversion. The point importer changes no training code. | Retention follows from alignment. That advantage also applies to uncertainty. On the aligned grid uncertainty has better mean AP. Patch discovery used a blank volume for shape. No downstream training result. |
+| Annotation | One offline form per reviewer, three minutes, explicit skips, separate supervision, recovery, validation and conflict checks. | No independent human results, measured adoption, brush comparison or wall-clock gain. A verified source may not exist inside a closed scroll. |
+| Papyrology | The viewer keeps the image and the correction separate. Comparison plates show failures alongside gains. | AI missed scorable ink while AP rose. No new reading or expert endorsement. |
+| Community | A standalone release and optional small import tool make independent review practical. | The [rules](https://scrollprize.org/prizes#progress-prizes) favor early release and actual use. The [November winner](https://scrollprize.org/winners) delivered a large reusable dataset and working model. Scale and adoption remain substantial disadvantages. |
+
+The highest-value evidence before filing is an actual independent trial or documented use on a new field. Keep original returned files, record scorable decisions and misses, and obtain explicit permission to attribute user feedback. If the trial has not happened, leave the entry text as supplied. Do not count browser automation or the recorded AI sessions as community users.
+
+## Submission sequence
+
+1. Run the demo. Review the contributors, code, licenses and overlap with any unreleased team work. The earlier visible entries focused on surfaces and repair. The distinct claim here concerns where a person is asked to verify ink.
+2. Publish the **contents of Release** as the standalone project or make a complete copy accessible to the judges. Put README.md at its root. Keep the private Pilot, Entrant folder and any tester records separate. The included Data folder is optional for a public release. The loader can retrieve pinned inputs. Check the URL as an unauthenticated visitor before relying on it. No URL has been fabricated.
+3. Use the official [Progress Prize page](https://scrollprize.org/prizes#progress-prizes) and [December form](https://docs.google.com/forms/d/e/1FAIpQLSf79zOCx905RYLP0LnlKZpOrlQfCu1oI7hApFwiQAPDJSwiew/viewform). Deadline is December 31, 2026 at 11:59 p.m. Pacific, January 1, 2027 at 07:59 UTC. Aim to file earlier. This is the monthly Best Submission award.
+4. Likely form fields include a contact email, full name, team lead and contributor details, Discord display name if applicable, contribution URL and narrative. Copy Contribution.txt into the contribution field. Verify the current live questions when filing. Form access was unavailable during preparation. The entrant personally reviews and accepts terms. Save the confirmation.
+5. A public release is favored. The published rules allow a method to be private at filing and require permissive open sourcing to accept a prize. Data retain separate terms. Do not wait for a Villa merge to enter. The [prior maintainer guidance](https://github.com/ScrollPrize/villa/pull/2381#issuecomment-6560045696) on an analogous review selector favors standalone tools pending evidence from training.

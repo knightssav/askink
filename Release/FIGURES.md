@@ -1,0 +1,5 @@
+# Reading the figures
+
+The four-page PDF is a fixed summary of the December experiment. Page 1 shows enlarged marked locations on the detector background. The L2 panels show positions surviving after two XY reductions in the original coordinate frame. Page 2 compares four full fields at 32 questions against the detector and aligned uncertainty on one evaluation mask per field. Direct links to larger images appear in README.md. The map plots display approximate matched background budgets including boundary ties. Reported numeric hits use fractional ties instead. Page 3 reports preservation, AP and the geometry-only discovery probe. Page 4 gives small-field and optical controls.
+
+The files ending in -grid.png and retention.png come from comparison.py. The original nine 64-question comparison plates come from figures.py with their own scoring populations. Each includes its question budget, captions and credits. All use registered arrays without retouching. See REPRODUCE.md and CREDITS.md.
